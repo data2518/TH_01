@@ -5,15 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PFX - สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-  <script>
-    try {
-      Pi.init({ version: "2.0", sandbox: true });
-    } catch (e) {
-      console.log("Pi SDK not available", e);
-    }
-  </script>
+  <style>
+    body { font-family: sans-serif; padding: 16px; }
+    button { padding: 14px 20px; font-size: 18px; border: 0; border-radius: 10px;
+             background: #6b3fa0; color: #fff; }
+    #status { margin-top: 16px; white-space: pre-wrap; color: #333; }
+  </style>
 </head>
 <body>
   <h1>สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย</h1>
+  <button id="payBtn">ทดสอบจ่าย 1 Test-π</button>
+  <div id="status">พร้อมใช้งาน</div>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const log = (m) => { statusEl.textContent += "\n" + m; };
+
+    try {
+      Pi.init({ version: "2.0", sandbox: true });
+      log("Pi SDK โหลดแล้ว");
+    } catch (e) {
+      log("Pi SDK ไม่พร้อม: " + e);
+    }
+
+    document.getElementById("payBtn").addEventListener("click", async () => {
+      try {
+        log("กำลังเข้าสู่ระบบ...");
+        const auth = await Pi.authenticate(["username", "payments"], (p) => {
+          log("พบการชำระเงินค้างอยู่: " + p.identifier);
+        });
+        log("สวัสดี " + auth.user.username);
+
+        Pi.createPayment(
+          { amount: 1, memo: "Demo", metadata: { productId: 42 } },
+          {
+            onReadyForServerApproval: (id) => log("รออนุมัติจากเซิร์ฟเวอร์: " + id),
+            onReadyForServerCompletion: (id, txid) => log("เสร็จสิ้น: " + id + " / " + txid),
+            onCancel: (id) => log("ยกเลิก: " + id),
+            onError: (err, payment) => log("ผิดพลาด: " + err)
+          }
+        );
+      } catch (e) {
+        log("เกิดข้อผิดพลาด: " + e);
+      }
+    });
+  </script>
 </body>
 </html>
