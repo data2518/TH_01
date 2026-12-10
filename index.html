@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8"><script src="https://sdk.minepi.com/pi-sdk.js"></script>
-import { PiSdkBase, PiUser, PaymentData } from 'pi-sdk-js';
-const pi = new PiSdkBase();
-await pi.connect();
-// Now PiSdkBase.user is available (or listen for onConnection)
-pi.createPayment({ amount: 1, memo: "Demo", metadata: { productId: 42 } });
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PFX - สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script>
+    try {
+      Pi.init({ version: "2.0", sandbox: true });
+    } catch (e) {
+      console.log("Pi SDK not available", e);
+    }
+  </script>
 </head>
 <body>
   <h1>สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย</h1>
