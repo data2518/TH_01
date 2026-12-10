@@ -2,6 +2,11 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8"><script src="https://sdk.minepi.com/pi-sdk.js"></script>
+import { PiSdkBase, PiUser, PaymentData } from 'pi-sdk-js';
+const pi = new PiSdkBase();
+await pi.connect();
+// Now PiSdkBase.user is available (or listen for onConnection)
+pi.createPayment({ amount: 1, memo: "Demo", metadata: { productId: 42 } });
   <title>PFX - สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย</title>
 </head>
 <body>
