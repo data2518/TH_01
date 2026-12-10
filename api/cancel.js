@@ -1,9 +1,9 @@
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   const { paymentId } = req.body;
   const r = await fetch(`https://api.minepi.com/v2/payments/${paymentId}/cancel`, {
     method: "POST",
-    headers: { Authorization: `Key ${process.env.PI_NETWORK_API_KEY}` }
+    headers: { Authorization: `Key ${process.env.PI_API_KEY}` }
   });
   res.status(r.status).json(await r.json());
-}
+};
